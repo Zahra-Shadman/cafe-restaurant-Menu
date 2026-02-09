@@ -15,7 +15,7 @@ interface DateObject {
 export default function MyDatePicker({ onChange }: MyDatePickerProps) {
   const today = new Date();
   const tomorrow = new Date(today);
-  tomorrow.setDate(today.getDate() + 1); 
+  tomorrow.setDate(today.getDate() + 1);
 
   const handleDateChange = (date: DateObject) => {
     const selectedDate = date
@@ -31,7 +31,7 @@ export default function MyDatePicker({ onChange }: MyDatePickerProps) {
         locale={persian_fa}
         minDate={today}
         maxDate={tomorrow}
-    
+        onChange={handleDateChange}
       />
     </div>
   );

@@ -28,8 +28,8 @@ export type OrderFormSchema = z.infer<typeof orderFormSchema>;
 export default function CheckoutPage() {
   const router = useRouter();
   const { items } = useAppSelector((state) => state.cart);
-  const [isLoading, setIsLoading] = useState<boolean>(false);
-  const [error, setError] = useState<string | null>(null);
+  const [isLoading] = useState<boolean>(false);
+  const [error] = useState<string | null>(null);
   const [userId, setUserId] = useState<string>("");
   const [total, setTotal] = useState<number>(0);
 

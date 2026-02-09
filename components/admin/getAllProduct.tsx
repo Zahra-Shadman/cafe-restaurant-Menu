@@ -33,7 +33,8 @@ export const GetProductsTable: React.FC = () => {
         setProducts(response.data.data.products);
         setTotalPages(response.data.total_pages);
       }
-    } catch (err) {
+    } catch (error) {
+      console.error("Failed to fetch products:", error);
       setError("Failed to fetch products");
     } finally {
       setLoading(false);
@@ -49,7 +50,8 @@ export const GetProductsTable: React.FC = () => {
     try {
       await axios.delete(`http://localhost:8000/api/products/${id}`);
       fetchProducts(currentPage);
-    } catch (err) {
+    } catch (error) {
+      console.error("Failed to delete product:", error);
       setError("Failed to delete product");
     }
   };
@@ -64,8 +66,9 @@ export const GetProductsTable: React.FC = () => {
   return (
     <div className="relative max-w-[1000px] ml-[400px] overflow-x-auto sm:rounded-lg">
       <AddItemsModel
-        onProductAdded={function (newProduct: any): void {
-          throw new Error("Function not implemented.");
+        onProductAdded={(_newProduct) => {
+          void _newProduct;
+          fetchProducts(currentPage);
         }}
       />
       <table className="w-full text-sm text-right text-gray-500">

@@ -48,7 +48,7 @@ text-left px-3 py-2 font-mono text-lg"
             decor, making it the perfect spot to unwind. As you sip on a velvety
             cappuccino, the rich flavors dance on your palate, complemented by a
             slice of decadent chocolate cake. Each bite is a delightful
-            experience, blending comfort and indulgence. Whether you're catching
+            experience, blending comfort and indulgence. Whether you&apos;re catching
             up with friends or enjoying a moment of solitude, this café is a
             haven for food lovers and dreamers alike.
           </p>

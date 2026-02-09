@@ -33,7 +33,7 @@ const PaymentPage = () => {
     };
 
     try {
-      const response = await axios.post(`${OrderUrl}`, orderPayload, {
+      await axios.post(`${OrderUrl}`, orderPayload, {
         headers: {
           "Content-Type": "application/json",
         },

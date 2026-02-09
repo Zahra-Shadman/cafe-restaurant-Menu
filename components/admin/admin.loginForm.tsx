@@ -36,7 +36,8 @@ export const AdminLoginPage = () => {
       setTimeout(() => {
         window.location.href = "/admin/dashboard";
       }, 3000);
-    } catch (err) {
+    } catch (error) {
+      console.error("Admin login failed:", error);
       setError("Server error");
     }
   };
