@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { ImageUrl, subcategoriesUrl } from "@/api/urls";
-import { ISubcategory } from "@/types/category";
+import { ImageUrl } from "@/api/urls";
 import ProductFetcher, {
   IcardProduct,
 } from "@/components/MENU-CMP/ProductFetcher";
@@ -10,7 +9,6 @@ import { IoBagAddOutline } from "react-icons/io5";
 import { RiInformationLine } from "react-icons/ri";
 import GetDefultProduct from "../../components/PRODUCT-CMP/ProductDefult";
 import Link from "next/link";
-import axios from "axios";
 import CategorySubcategorySelector from "@/components/CATEGORY-SUBCATEGORY/getterForMenu";
 import Skeleton from "@/components/SKETELONS/skeletonForMenu";
 import { useAppDispatch } from "@/redux/store";
@@ -22,7 +20,6 @@ const ProductsPage = () => {
   const [products, setProducts] = useState<IcardProduct[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [defaultProductVisible, setDefaultProductVisible] = useState(true);
-  const [subcategories, setSubcategories] = useState<ISubcategory[]>([]);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [selectedSubcategory, setSelectedSubcategory] = useState<string | null>(
     null
@@ -62,21 +59,10 @@ const ProductsPage = () => {
     return () => clearTimeout(timer);
   }, []);
 
-  const handleCategoryChange = async (categoryId: string | null) => {
+  const handleCategoryChange = (categoryId: string | null) => {
     setSelectedCategory(categoryId);
     setSelectedSubcategory(null);
     setDefaultProductVisible(true);
-
-    if (categoryId) {
-      try {
-        const response = await axios.get(subcategoriesUrl(categoryId));
-        setSubcategories(response.data.data.subcategories);
-      } catch (error) {
-        console.error("Error fetching subcategories:", error);
-      }
-    } else {
-      setSubcategories([]);
-    }
   };
 
   const handleSubcategoryChange = (subcategoryId: string | null) => {
@@ -84,7 +70,11 @@ const ProductsPage = () => {
     setDefaultProductVisible(subcategoryId === null);
   };
 
-  const handleFetchSuccess = (fetchedProducts: IcardProduct[]) => {
+  const handleFetchSuccess = (
+    fetchedProducts: IcardProduct[],
+    _totalPages: number
+  ) => {
+    void _totalPages;
     setProducts(fetchedProducts);
   };
 

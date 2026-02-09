@@ -35,7 +35,8 @@ const GetDefultProduct: React.FC = () => {
         setProducts(response.data.data.products);
         setTotalPages(response.data.total_pages);
       }
-    } catch (err) {
+    } catch (error) {
+      console.error("Failed to fetch products:", error);
       setError("Failed to fetch products");
     } finally {
       setLoading(false);

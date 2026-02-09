@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import axios from "axios";
 
 export interface IcardProduct {
@@ -37,30 +37,34 @@ const ProductFetcher: React.FC<ProductFetcherProps> = ({
   onFetchError,
 }) => {
   const [loading, setLoading] = useState<boolean>(true);
-  const [currentPage, setCurrentPage] = useState<number>(1);
+  const [currentPage] = useState<number>(1);
 
-  const fetchProducts = async (page: number) => {
-    setLoading(true);
-    try {
-      const response = await axios.get<IcardApiRes>(
-        `http://localhost:8000/api/products?page=${page}&limit=${limit}&fields=-rating,-createdAt,-updatedAt,-__v&sort=price&quantity[gte]=8&subcategory=${subcategoryId}&category=${categoryId}` // Add categoryId to the URL
-      );
-      if (response.data.status === "success") {
-        onFetchSuccess(
-          response.data.data.products,
-          response.data.data.total_pages
+  const fetchProducts = useCallback(
+    async (page: number) => {
+      setLoading(true);
+      try {
+        const response = await axios.get<IcardApiRes>(
+          `http://localhost:8000/api/products?page=${page}&limit=${limit}&fields=-rating,-createdAt,-updatedAt,-__v&sort=price&quantity[gte]=8&subcategory=${subcategoryId}&category=${categoryId}`
         );
+        if (response.data.status === "success") {
+          onFetchSuccess(
+            response.data.data.products,
+            response.data.data.total_pages
+          );
+        }
+      } catch (error) {
+        console.error("Failed to fetch products:", error);
+        onFetchError("Failed to fetch products");
+      } finally {
+        setLoading(false);
       }
-    } catch (err) {
-      onFetchError("Failed to fetch products");
-    } finally {
-      setLoading(false);
-    }
-  };
+    },
+    [categoryId, limit, onFetchError, onFetchSuccess, subcategoryId]
+  );
 
   useEffect(() => {
     fetchProducts(currentPage);
-  }, [currentPage, subcategoryId, categoryId]);
+  }, [currentPage, fetchProducts]);
   if (loading) {
     return <div>Loading...</div>;
   }

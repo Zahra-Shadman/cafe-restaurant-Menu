@@ -12,7 +12,9 @@ export default function CartPage() {
 
   return (
     <section
-      className="bg-white py-8 antialiased dark:bg-gray-900 md:py-16"dir="rtl">
+      className="bg-white py-8 antialiased dark:bg-gray-900 md:py-16"
+      dir="rtl"
+    >
       <div className="mx-auto max-w-screen-xl px-4 2xl:px-0">
         <h2 className="text-xl font-semibold text-gray-900 dark:text-white sm:text-2xl text-right">
           سبد خرید
@@ -46,9 +48,7 @@ export default function CartPage() {
                           <button
                             type="button"
                             className="remove-item text-red-500 hover:text-red-700"
-                            onClick={(_DeleteModalValidation) =>
-                              dispatch(removeFromCart(item.id))
-                            }
+                            onClick={() => dispatch(removeFromCart(item.id))}
                           >
                             <TiDelete className="w-12 h-6" />
                           </button>

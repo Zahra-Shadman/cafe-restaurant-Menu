@@ -1,6 +1,6 @@
 "use client";
 import React, { useState, useEffect } from "react";
-import { FaShoppingCart, FaHeart, FaBars, FaTimes } from "react-icons/fa";
+import { FaHeart, FaBars, FaTimes } from "react-icons/fa";
 import Image from "next/image";
 import { RiUserSharedFill } from "react-icons/ri";
 import { PiListChecksFill } from "react-icons/pi";
